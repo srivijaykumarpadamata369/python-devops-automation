@@ -1,0 +1,35 @@
+# Example config for cloudwatch_alarm_setup.py
+# Copy to alarms.yaml and adjust the SNS topic / thresholds for your account.
+
+sns_topic_arn: arn:aws:sns:ap-south-1:123456789012:ops-alerts
+
+alarms:
+  - name_suffix: high-cpu
+    metric: CPUUtilization
+    namespace: AWS/EC2
+    statistic: Average
+    comparison: GreaterThanThreshold
+    threshold: 80
+    evaluation_periods: 3
+    period_seconds: 300
+    treat_missing_data: notBreaching
+
+  - name_suffix: status-check-failed
+    metric: StatusCheckFailed
+    namespace: AWS/EC2
+    statistic: Maximum
+    comparison: GreaterThanThreshold
+    threshold: 0
+    evaluation_periods: 2
+    period_seconds: 60
+    treat_missing_data: breaching
+
+  - name_suffix: low-cpu-idle
+    metric: CPUUtilization
+    namespace: AWS/EC2
+    statistic: Average
+    comparison: LessThanThreshold
+    threshold: 3
+    evaluation_periods: 288 # ~24h at 5-min periods — catches genuinely idle instances
+    period_seconds: 300
+    treat_missing_data: notBreaching
